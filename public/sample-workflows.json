@@ -1,0 +1,86 @@
+[
+  {
+    "name": "New Lead Welcome",
+    "nodes": [
+      {
+        "id": "node-1",
+        "type": "custom",
+        "position": { "x": 250, "y": 50 },
+        "data": {
+          "label": "Webhook",
+          "subtype": "webhook",
+          "config": {
+            "url": "https://api.example.com/new-lead",
+            "method": "POST"
+          },
+          "status": "idle"
+        }
+      },
+      {
+        "id": "node-2",
+        "type": "custom",
+        "position": { "x": 250, "y": 150 },
+        "data": {
+          "label": "Send Email",
+          "subtype": "email",
+          "config": {
+            "to": "lead@example.com",
+            "subject": "Welcome!",
+            "body": "Thank you for signing up"
+          },
+          "status": "idle"
+        }
+      },
+      {
+        "id": "node-3",
+        "type": "custom",
+        "position": { "x": 250, "y": 250 },
+        "data": {
+          "label": "HTTP Request",
+          "subtype": "http",
+          "config": {
+            "url": "https://crm.example.com/add-lead",
+            "method": "POST"
+          },
+          "status": "idle"
+        }
+      },
+      {
+        "id": "node-4",
+        "type": "custom",
+        "position": { "x": 250, "y": 350 },
+        "data": {
+          "label": "Condition",
+          "subtype": "condition",
+          "config": {
+            "field": "status",
+            "operator": "==",
+            "value": "200"
+          },
+          "status": "idle"
+        }
+      },
+      {
+        "id": "node-5",
+        "type": "custom",
+        "position": { "x": 150, "y": 450 },
+        "data": {
+          "label": "Send SMS",
+          "subtype": "sms",
+          "config": {
+            "to": "+1234567890",
+            "message": "Lead added successfully"
+          },
+          "status": "idle"
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "node-1", "target": "node-2", "type": "smoothstep", "animated": true },
+      { "id": "e2", "source": "node-2", "target": "node-3", "type": "smoothstep", "animated": true },
+      { "id": "e3", "source": "node-3", "target": "node-4", "type": "smoothstep", "animated": true },
+      { "id": "e4", "source": "node-4", "target": "node-5", "label": "TRUE", "type": "smoothstep", "animated": true, "data": { "condition": true } }
+    ],
+    "timestamp": 1234567890000
+  }
+]
